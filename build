@@ -66,6 +66,7 @@ clean () {
     pio run -s -e $flavor -t clean
     rm -f "sdkconfig.$flavor"
   done
+  rm -f sdkconfig.ESP32WOKWI dependencies.lock
   # we need repeat this because clean generate it
   echo "Clean Manifests.."
   rm -rf $RELDIR/$MANIFEST

@@ -167,9 +167,9 @@ class TFTUtils {
 
     int dh = 0;  // display height
 
-    uint8_t bufGraphMain[MAX_X];  // Main graph buffer
+    uint16_t bufGraphMain[MAX_X];  // Main graph buffer
     
-    uint8_t bufGraphMinor[MAX_X];  // Secondary graph buffer
+    uint16_t bufGraphMinor[MAX_X];  // Secondary graph buffer
 
     int state = 0;
 
@@ -281,11 +281,11 @@ class TFTUtils {
 
     void displayBigLabel(int cursor, String msg);
 
-    void resetBuffer(uint8_t * buf);
+    void resetBuffer(uint16_t * buf);
 
-    double getMultiplicator(uint8_t * buf);
+    double getMultiplicator(uint16_t * buf);
 
-    uint32_t getAQIColor(uint8_t value);
+    uint32_t getAQIColor(uint16_t value);
     
     void drawBarGraph();
 

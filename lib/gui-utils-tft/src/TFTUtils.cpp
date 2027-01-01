@@ -590,8 +590,8 @@ void TFTUtils::setSensorData(GUIData *data) {
     _rssi = abs(data->rssi);
     if (_unit != data->onSelectionUnit) resetBuffer(bufGraphMinor);
     _unit = data->onSelectionUnit;
-    bufGraphMain[MAX_X - 1] = _mainValue;
-    bufGraphMinor[MAX_X - 1] = _minorValue;
+    bufGraphMain[MAX_X - 1] = constrain(_mainValue, 0, UINT16_MAX);
+    bufGraphMinor[MAX_X - 1] = constrain(_minorValue, 0, UINT16_MAX);
     isNewData = true;
     resumeTaskGUI();
 }
@@ -652,7 +652,7 @@ void TFTUtils::displayGUIStatusFlags() {
     }
 }
 
-uint32_t TFTUtils::getAQIColor(uint8_t value) {
+uint32_t TFTUtils::getAQIColor(uint16_t value) {
     if (_colorType == AQI_COLOR::AQI_PM) {
 
         if (value <= 13)       return 0;
@@ -776,11 +776,11 @@ void TFTUtils::drawDualLineGraph() {
     _average = _average / MAX_X;
 }
 
-void TFTUtils::resetBuffer(uint8_t *buf) {
+void TFTUtils::resetBuffer(uint16_t *buf) {
     for (int i = 0; i < MAX_X; i++) buf[i] = 0;
 }
 
-double TFTUtils::getMultiplicator(uint8_t * buf) {
+double TFTUtils::getMultiplicator(uint16_t * buf) {
   uint32_t maxVal = 1;
   for (int i = 0; i < MAX_X; i++) {
     if (buf[i] > maxVal) maxVal = buf[i];
